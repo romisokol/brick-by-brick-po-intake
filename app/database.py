@@ -12,7 +12,9 @@ import pandas as pd
 
 from logic import row_hash, line_identifier, SNAPSHOT_FIELDS
 
-CATALOG = 'databricks-esteelauder'
+import os
+
+CATALOG = os.environ["DATABRICKS_CATALOG"]
 GOLD = f'`{CATALOG}`.gold.gold_sales_orders'
 BRONZE = f'`{CATALOG}`.bronze.bronze_documents'
 APPROVED_ORDERS = f'`{CATALOG}`.gold.approved_sales_orders'
