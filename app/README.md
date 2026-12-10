@@ -14,7 +14,7 @@ Upload the `app` directory at the root of `romisokol/brick-by-brick-po-intake` (
 
 1. Create a new Databricks App and select this `app/` folder as source.
 2. Add your existing SQL warehouse as an app resource. Its resource key must be `sql-warehouse`, matching app.yaml.
-3. Grant the app service principal CAN USE on that warehouse, USE CATALOG on `databricks-esteelauder`, USE SCHEMA on `gold`, and SELECT on `gold.gold_sales_orders`.
+3. Grant the app service principal CAN USE on that warehouse, USE CATALOG on `Maison-Solenne`, USE SCHEMA on `gold`, and SELECT on `gold.gold_sales_orders`.
 4. For source previews, also grant USE SCHEMA on `bronze` and SELECT on `bronze.bronze_documents`. Raw documents contain buyer details; restrict the app to authorized team members until regional access rules are implemented.
 5. For approvals, the app identity also needs CREATE TABLE on `gold` the first time it runs (it creates `approved_sales_orders` and `review_events` if missing), or have a pipeline engineer create those two tables ahead of time and grant the app identity MODIFY on just those two. Either way, the app identity never gets write access to `gold_sales_orders` itself.
 6. Enable "User authorization" on the app so Databricks forwards the signed-in reviewer's identity (`X-Forwarded-Email`) to the app. Without it, approvals are blocked rather than attributed to the app's own service principal.
